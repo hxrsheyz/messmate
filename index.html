@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>MessMate – Hostel Food Feedback & Waste Platform</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="mascot.css">
+<script src="https://unpkg.com/lucide@latest"></script>
+</head><body>
+
+<header class="nav-top">
+  <div class="brand"><div class="logo"><i data-lucide="utensils-crossed"></i></div>Mess<span>Mate</span></div>
+  <nav class="nav">
+    <a href="#overview" data-sec="overview" class="active"><i data-lucide="layout-dashboard"></i>Overview</a>
+    <a href="#menu" data-sec="menu"><i data-lucide="calendar-days"></i>Weekly Menu</a>
+    <a href="#rate" data-sec="rate"><i data-lucide="star"></i>Rate Meal</a>
+    <a href="#waste" data-sec="waste"><i data-lucide="trash-2"></i>Food Waste</a>
+    <a href="#analytics" data-sec="analytics"><i data-lucide="bar-chart-3"></i>Analytics</a>
+  </nav>
+  <div class="chip"><i data-lucide="calendar"></i><span id="todayDate"></span></div>
+</header>
+
+<div class="main">
+  <div class="pagehead"><div class="eyebrow">Hostel Dining Dashboard</div><h1 id="pageTitle">Overview</h1><p id="pageSub">Your hostel mess at a glance</p></div>
+
+  <!-- 1. OVERVIEW -->
+  <section class="section active" id="overview">
+    <div class="hero">
+      <svg class="deco d1" viewBox="0 0 60 120"><path d="M30 118C30 80 30 40 30 6"/><path d="M30 98C16 94 9 84 8 72c14 2 22 12 22 26z"/><path d="M30 74C44 70 51 60 52 48c-14 2-22 12-22 26z"/><path d="M30 50C18 46 12 38 11 28c12 2 19 10 19 22z"/><path d="M30 30C40 26 45 19 46 10c-10 2-16 9-16 20z"/></svg>
+      <svg class="deco d2" viewBox="0 0 60 60"><path d="M6 28h48c0 14-10 24-24 24S6 42 6 28z"/><path d="M20 20c0-5 5-5 5-10M34 20c0-5 5-5 5-10"/></svg>
+      <div class="txt">
+        <div class="eyebrow">Today at the mess</div>
+        <h2>Was lunch actually <em>good</em> today?</h2>
+        <p>Tell the mess team. Takes 10 seconds, and the menu changes based on what you say.</p>
+        <div class="actions"><button class="btn" onclick="go('rate')"><i data-lucide="star"></i>Rate today's meal</button><button class="btn ghost" onclick="go('menu')">View weekly menu</button></div>
+      </div>
+      <div class="collage"><i class="shape s1"></i><i class="shape s2"></i><i class="shape s3"></i><div class="ph-back"></div><div class="ph-front"></div><span class="badge"><i data-lucide="sparkles"></i>Today's special</span></div>
+    </div>
+    <div class="gallery"><figure class="g g1"><figcaption>Fresh from the mess kitchen</figcaption></figure><figure class="g g2"><figcaption>Today's lunch thali</figcaption></figure></div>
+    <div class="sep"><span></span><i data-lucide="utensils"></i><i data-lucide="wheat"></i><i data-lucide="utensils-crossed"></i><span></span></div>
+    <div class="bento">
+      <div class="card stat"><div class="top"><div class="ico"><i data-lucide="smile"></i></div><span class="trend">▲ 0.3</span></div><small>Avg. Satisfaction</small><h3 id="statAvg" data-count="4.2" data-dec="1" data-suf=" / 5">4.2 / 5</h3></div>
+      <div class="card stat"><div class="top"><div class="ico"><i data-lucide="users"></i></div><span class="trend">▲ 12%</span></div><small>Total Ratings</small><h3 id="statTotal" data-count="128">128</h3></div>
+      <div class="card stat"><div class="top"><div class="ico"><i data-lucide="trophy"></i></div><span class="trend">★ 4.8</span></div><small>Best-Rated Dish</small><h3 id="statBest" style="font-size:1.15rem;padding:8px 0 4px;font-family:'Playfair Display',serif">Paneer Butter Masala</h3></div>
+      <div class="card stat"><div class="top"><div class="ico"><i data-lucide="leaf"></i></div><span class="trend">▼ 8%</span></div><small>Total Food Waste</small><h3 id="statWaste" data-count="42" data-suf=" kg">42 kg</h3></div>
+      <div class="card wide"><h3 class="t"><i data-lucide="chef-hat"></i>Today's Menu</h3><div id="todayPreview"></div></div>
+      <div class="card side"><h3 class="t"><i data-lucide="activity"></i>Recent Activity</h3><div id="recentActivity">
+        <div class="act"><span class="dot"></span><div>Anita rated Lunch ⭐ 5<small>2 min ago</small></div></div>
+        <div class="act"><span class="dot"></span><div>Waste reported: 3 kg rice<small>40 min ago</small></div></div>
+        <div class="act"><span class="dot"></span><div>Rohan rated Breakfast ⭐ 3<small>1 hr ago</small></div></div>
+      </div></div>
+    </div>
+  </section>
+
+  <!-- 2. WEEKLY MENU -->
+  <section class="section" id="menu">
+    <div class="menu-wrap"><div class="days" id="dayTabs"></div><div class="meals" id="mealGrid"></div></div>
+  </section>
+
+  <!-- 3. RATE (Member 2) -->
+  <section class="section" id="rate">
+    <div id="ratingContainer"><div class="placeholder"><i data-lucide="star"></i><h3>Rate Your Meal</h3><p>Rating system loads here (Member 2).</p></div></div>
+  </section>
+
+  <!-- 4. WASTE -->
+  <section class="section" id="waste">
+    <div id="wasteContainer"></div>
+  </section>
+
+  <!-- 5. ANALYTICS (Member 3) -->
+  <section class="section" id="analytics">
+    <div id="analyticsContainer">
+      <!-- Member 3: call MM_renderDOW / MM_renderRank / MM_renderAlerts / MM_renderBars (see script below) with real data. Demo data shows until you do. -->
+      <div class="bento">
+        <div class="card dow span5" id="dowCard"><div class="pic"><span><i data-lucide="trophy"></i>Dish of the Week</span></div><div class="bd"><h3 id="dowName">—</h3><div class="sc"><span class="st" id="dowStars"></span><b id="dowScore">0</b><small id="dowCount"></small></div></div></div>
+        <div class="card hb span7"><h3 class="t b"><i data-lucide="siren"></i>Smart Improvement Alerts</h3><div id="alertsList"></div></div>
+        <div class="card hb span6 best"><h3 class="t o"><i data-lucide="thumbs-up"></i>Best Rated Dishes</h3><div id="bestList"></div></div>
+        <div class="card hb span6 worst"><h3 class="t d"><i data-lucide="thumbs-down"></i>Needs Improvement</h3><div id="worstList"></div></div>
+        <div class="chart-card span6"><h3>Rating trend</h3><div class="kpi" id="kpiTrend">—</div><div class="chart-box" id="chartTrend"></div></div>
+        <div class="chart-card dark span6"><h3>Food waste by day</h3><div class="kpi" id="kpiWaste">—</div><div class="chart-box" id="chartWaste"></div></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<footer class="foot-band"><div class="brand"><div class="logo"><i data-lucide="utensils-crossed"></i></div>Mess<span>Mate</span></div><p>Hostel food feedback &amp; waste management</p></footer>
+
+<script>
+const MENU={Monday:["Idli Sambar","Rajma Chawal","Samosa","Paneer Butter Masala"],Tuesday:["Poha","Veg Pulao","Bhel Puri","Chole Roti"],Wednesday:["Masala Dosa","Dal Tadka Rice","Pav Bhaji","Egg Curry / Mix Veg"],Thursday:["Upma","Kadhi Rice","Veg Cutlet","Aloo Gobi Roti"],Friday:["Puri Bhaji","Sambar Rice","Maggi","Veg Biryani"],Saturday:["Paratha Curd","Chole Bhature","Sandwich","Fried Rice Manchurian"],Sunday:["Chowmein","Special Thali","Pakoda","Chicken / Paneer Curry"]};
+const MEALS=[["Breakfast","7:30 – 9:00","coffee"],["Lunch","12:30 – 2:00","soup"],["Snacks","4:30 – 5:30","cookie"],["Dinner","7:30 – 9:00","moon"]];
+const DAYS=Object.keys(MENU),todayName=DAYS[(new Date().getDay()+6)%7];
+const T={overview:["Overview","Your hostel mess at a glance"],menu:["Weekly Menu","Plan your week, one meal at a time"],rate:["Rate Your Meal","Your voice shapes tomorrow's menu"],waste:["Food Waste","Track it. Reduce it."],analytics:["Analytics","What students love — and what they don't"]};
+function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));
+ document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.sec===id));
+ pageTitle.textContent=T[id][0];pageSub.textContent=T[id][1];window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'','#'+id)}
+document.querySelectorAll('.nav a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.sec)});
+function renderMenu(day){document.querySelectorAll('.day').forEach(b=>b.classList.toggle('active',b.dataset.d===day));
+ mealGrid.innerHTML=MEALS.map((m,i)=>`<div class="card meal"><div class="ph p${i+1}"></div><div class="head"><h4><i data-lucide="${m[2]}"></i>${m[0]}</h4><span class="pill">★ ${(3.6+((day.length*7+i*3)%12)/10).toFixed(1)}</span></div><small>${m[1]}</small><ul>${MENU[day][i].split(' / ').map(d=>`<li>${d}</li>`).join('')}</ul><div class="foot"><span>${60+(day.length*9+i*17)%40} served</span><span>${2+(i*3+day.length)%6} kg waste</span></div></div>`).join('');lucide.createIcons()}
+dayTabs.innerHTML=DAYS.map(d=>`<button class="day ${d===todayName?'today':''}" data-d="${d}">${d}</button>`).join('');
+dayTabs.onclick=e=>{if(e.target.dataset.d)renderMenu(e.target.dataset.d)};
+todayPreview.innerHTML=MEALS.map((m,i)=>`<div class="mrow"><span class="tag">${m[0]}</span><span>${MENU[todayName][i]}</span></div>`).join('');
+todayDate.textContent=new Date().toLocaleDateString('en-IN',{weekday:'long',day:'numeric',month:'short'});
+renderMenu(todayName);lucide.createIcons();
+document.querySelectorAll('[data-count]').forEach(el=>{const t=+el.dataset.count,d=+(el.dataset.dec||0),suf=el.dataset.suf||'',t0=performance.now();
+ (function f(n){const k=Math.min((n-t0)/1200,1),e=1-Math.pow(1-k,3);el.textContent=(t*e).toFixed(d)+suf;if(k<1)requestAnimationFrame(f)})(t0)});
+document.addEventListener('mousemove',e=>{const c=e.target.closest('.card');if(c){const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}});
+if(location.hash&&T[location.hash.slice(1)])go(location.hash.slice(1));
+</script>
+<script>
+/* ===== Rate Your Meal UI (Member 2: replace MM_saveRating if you store differently) ===== */
+(function(){
+const root=document.getElementById('ratingContainer');if(!root)return;
+const ICON=['coffee','soup','cookie','moon'],LABEL=['','Poor','Fair','Good','Great','Loved it!'];
+const TAGS=['Tasty','Fresh','Hot & on time','Great portion','Too salty','Too oily','Cold','Bland'];
+const STAR='<svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z"/></svg>';
+const h=new Date().getHours();let meal=h<10?0:h<15?1:h<18?2:3,stars=0,tags=new Set();
+const dishes=i=>MENU[todayName][i].split(' / ');
+root.innerHTML=`<div class="rate-grid"><div class="card rate-main">
+ <div class="step"><span class="n">1</span><h3>Which meal are you rating?</h3></div>
+ <div class="meal-tiles" id="rMeals">${MEALS.map((m,i)=>`<button class="mt" data-i="${i}"><i data-lucide="${ICON[i]}"></i><b>${m[0]}</b><small>${m[1]}</small><span class="d">${dishes(i).join(', ')}</span></button>`).join('')}</div>
+ <div class="step"><span class="n">2</span><h3>How was it?</h3></div>
+ <div class="stars" id="rStars">${[1,2,3,4,5].map(n=>`<button data-n="${n}" aria-label="${n} stars">${STAR}</button>`).join('')}<span id="rLabel">Tap a star</span></div>
+ <div class="step"><span class="n">3</span><h3>What stood out?<small>optional</small></h3></div>
+ <div class="tags" id="rTags">${TAGS.map(t=>`<button class="tg" data-t="${t}">${t}</button>`).join('')}</div>
+ <div class="step"><span class="n">4</span><h3>Anything to add?<small>optional</small></h3></div>
+ <textarea id="rComment" placeholder="Tell the mess team what you think..."></textarea>
+ <div class="r-actions"><button class="btn" id="rSubmit" disabled><i data-lucide="send"></i>Submit rating</button><span id="rHint">Pick a meal and a star rating to continue.</span></div>
+</div>
+<aside><div class="card photo-card"><div class="ph" id="rPhoto"></div><div class="body"><small>You're rating</small><h3 id="rName"></h3><ul id="rDishes"></ul></div></div>
+<div class="card hist"><h3 class="t"><i data-lucide="history"></i>Your ratings today</h3><div id="rHist"></div></div></aside></div>`;
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem('ratings')||'[]')}catch(e){return[]}}
+function drawHist(){const d=new Date().toDateString(),list=load().filter(r=>new Date(r.ts).toDateString()===d).slice(-4).reverse();
+ $('rHist').innerHTML=list.length?list.map(r=>`<div class="row"><span>${r.meal}</span><b>${'★'.repeat(r.stars)}</b></div>`).join(''):'<div class="empty">Nothing rated yet today.</div>'}
+function drawMeal(){document.querySelectorAll('.mt').forEach(b=>b.classList.toggle('on',+b.dataset.i===meal));
+ $('rPhoto').className='ph p'+(meal+1);$('rName').textContent=MEALS[meal][0];$('rDishes').innerHTML=dishes(meal).map(d=>`<li>${d}</li>`).join('')}
+function drawStars(n){document.querySelectorAll('#rStars button').forEach(b=>b.classList.toggle('on',+b.dataset.n<=n));$('rLabel').textContent=n?LABEL[n]:'Tap a star'}
+function check(){const ok=stars>0;$('rSubmit').disabled=!ok;$('rHint').textContent=ok?'Ready to send.':'Pick a meal and a star rating to continue.'}
+function toast(t){let e=document.querySelector('.toast');if(!e){e=document.createElement('div');e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
+window.MM_saveRating=function(r){const all=load();all.push(r);try{localStorage.setItem('ratings',JSON.stringify(all))}catch(e){}document.dispatchEvent(new CustomEvent('mm:rating',{detail:r}))};
+$('rMeals').onclick=e=>{const b=e.target.closest('.mt');if(b){meal=+b.dataset.i;drawMeal()}};
+$('rStars').onclick=e=>{const b=e.target.closest('button');if(b){stars=+b.dataset.n;drawStars(stars);check()}};
+$('rStars').onmouseover=e=>{const b=e.target.closest('button');if(b)drawStars(+b.dataset.n)};
+$('rStars').onmouseleave=()=>drawStars(stars);
+$('rTags').onclick=e=>{const b=e.target.closest('.tg');if(!b)return;const t=b.dataset.t;tags.has(t)?tags.delete(t):tags.add(t);b.classList.toggle('on')};
+$('rSubmit').onclick=()=>{MM_saveRating({day:todayName,meal:MEALS[meal][0],dishes:dishes(meal),stars,tags:[...tags],comment:$('rComment').value.trim(),ts:Date.now()});
+ toast('Thanks! Your '+MEALS[meal][0].toLowerCase()+' rating was submitted.');stars=0;tags.clear();$('rComment').value='';drawStars(0);document.querySelectorAll('.tg').forEach(b=>b.classList.remove('on'));check();drawHist()};
+drawMeal();drawStars(0);check();drawHist();lucide.createIcons();
+})();
+</script>
+<script>
+/* ===== Food Waste UI ===== */
+(function(){
+const root=document.getElementById('wasteContainer');if(!root)return;
+const ICON=['coffee','soup','cookie','moon'],RS=[['Plate waste','utensils','Left on the plate'],['Overcooked','flame','Burnt or too soft'],['Leftover','package','Cooked but not served']];
+const h=new Date().getHours();let meal=h<10?0:h<15?1:h<18?2:3,dish=0,kg=1,reason=-1;
+const dishes=i=>MENU[todayName][i].split(' / ');
+root.innerHTML=`<div class="rate-grid"><div class="card rate-main">
+ <div class="step"><span class="n">1</span><h3>Which meal?</h3></div>
+ <div class="meal-tiles" id="wMeals">${MEALS.map((m,i)=>`<button class="mt" data-i="${i}"><i data-lucide="${ICON[i]}"></i><b>${m[0]}</b><small>${m[1]}</small></button>`).join('')}</div>
+ <div class="step"><span class="n">2</span><h3>Which dish?</h3></div><div class="tags" id="wDish"></div>
+ <div class="step"><span class="n">3</span><h3>How much was wasted?</h3></div>
+ <div class="stepper"><button class="sb" id="wMinus">−</button><div class="val"><input id="wKg" type="number" min="0" step="0.5" value="1"><span>kg</span></div><button class="sb" id="wPlus">+</button></div>
+ <div class="quick" id="wQuick">${[0.5,1,2,5,10].map(v=>`<button class="tg" data-v="${v}">${v} kg</button>`).join('')}</div>
+ <div class="step"><span class="n">4</span><h3>What happened?</h3></div>
+ <div class="reasons" id="wReasons">${RS.map((r,i)=>`<button class="rs" data-i="${i}"><i data-lucide="${r[1]}"></i><b>${r[0]}</b><small>${r[2]}</small></button>`).join('')}</div>
+ <div class="r-actions"><button class="btn" id="wSubmit" disabled><i data-lucide="send"></i>Report waste</button><span id="wHint">Pick a reason to continue.</span></div>
+</div>
+<aside><div class="card waste-total"><small>Reported today</small><div class="big" id="wTotal">0 kg</div><p id="wCount">No reports yet.</p></div>
+<div class="card hist"><h3 class="t"><i data-lucide="history"></i>Recent reports</h3><div id="wHist"></div></div></aside></div>`;
+const $=id=>document.getElementById(id);
+function load(){try{return JSON.parse(localStorage.getItem('waste')||'[]')}catch(e){return[]}}
+function today(){const d=new Date().toDateString();return load().filter(r=>new Date(r.ts).toDateString()===d)}
+function drawHist(){const t=today(),sum=t.reduce((a,r)=>a+r.kg,0);$('wTotal').textContent=(Math.round(sum*10)/10)+' kg';$('wCount').textContent=t.length?t.length+' report'+(t.length>1?'s':'')+' so far.':'No reports yet.';
+ const l=load().slice(-5).reverse();$('wHist').innerHTML=l.length?l.map(r=>`<div class="row"><span>${r.dish}<br><small style="color:#6B6360">${r.reason}</small></span><b>${r.kg} kg</b></div>`).join(''):'<div class="empty">No reports yet.</div>'}
+function drawMeal(){document.querySelectorAll('#wMeals .mt').forEach(b=>b.classList.toggle('on',+b.dataset.i===meal));dish=0;drawDish()}
+function drawDish(){$('wDish').innerHTML=dishes(meal).map((d,i)=>`<button class="tg ${i===dish?'on':''}" data-i="${i}">${d}</button>`).join('')}
+function setKg(v){kg=Math.max(0,Math.round(v*10)/10);$('wKg').value=kg;check()}
+function check(){const ok=reason>=0&&kg>0;$('wSubmit').disabled=!ok;$('wHint').textContent=ok?'Ready to send.':'Pick a reason and an amount to continue.'}
+function toast(t){let e=document.querySelector('.toast');if(!e){e=document.createElement('div');e.className='toast';document.body.appendChild(e)}e.textContent=t;e.classList.add('show');setTimeout(()=>e.classList.remove('show'),2600)}
+window.MM_saveWaste=function(r){const a=load();a.push(r);try{localStorage.setItem('waste',JSON.stringify(a))}catch(e){}document.dispatchEvent(new CustomEvent('mm:waste',{detail:r}))};
+$('wMeals').onclick=e=>{const b=e.target.closest('.mt');if(b){meal=+b.dataset.i;drawMeal()}};
+$('wDish').onclick=e=>{const b=e.target.closest('.tg');if(b){dish=+b.dataset.i;drawDish()}};
+$('wMinus').onclick=()=>setKg(kg-0.5);$('wPlus').onclick=()=>setKg(kg+0.5);
+$('wKg').oninput=e=>{kg=Math.max(0,parseFloat(e.target.value)||0);check()};
+$('wQuick').onclick=e=>{const b=e.target.closest('.tg');if(b)setKg(+b.dataset.v)};
+$('wReasons').onclick=e=>{const b=e.target.closest('.rs');if(!b)return;reason=+b.dataset.i;document.querySelectorAll('.rs').forEach(x=>x.classList.toggle('on',x===b));check()};
+$('wSubmit').onclick=()=>{MM_saveWaste({day:todayName,meal:MEALS[meal][0],dish:dishes(meal)[dish],kg,reason:RS[reason][0],ts:Date.now()});toast('Reported '+kg+' kg of '+dishes(meal)[dish]+'. Thank you!');
+ reason=-1;document.querySelectorAll('.rs').forEach(x=>x.classList.remove('on'));setKg(1);drawHist()};
+drawMeal();drawHist();check();lucide.createIcons();
+})();
+
+/* ===== Analytics helpers (Member 3: call these with real data) ===== */
+window.MM_renderDOW=function(d){document.getElementById('dowName').textContent=d.name;document.getElementById('dowScore').textContent=d.score.toFixed(1);
+ document.getElementById('dowStars').textContent='★'.repeat(Math.round(d.score))+'☆'.repeat(5-Math.round(d.score));document.getElementById('dowCount').textContent=d.count+' ratings this week'};
+/* items: [{name,score,count}] */
+window.MM_renderRank=function(id,items){document.getElementById(id).innerHTML=items.map((x,i)=>`<div class="rk"><span class="no">${i+1}</span><div class="mid"><b>${x.name}</b><div class="track"><i style="width:${x.score/5*100}%"></i></div></div><div class="sc"><b>${x.score.toFixed(1)}</b><small>${x.count} ratings</small></div></div>`).join('')};
+/* items: [{level:'high'|'med'|'info', title, text}] */
+window.MM_renderAlerts=function(id,items){const IC={high:'alert-triangle',med:'trending-up',info:'info'};document.getElementById(id).innerHTML=items.map(a=>`<div class="al ${a.level}"><div class="ai"><i data-lucide="${IC[a.level]||'info'}"></i></div><div><b>${a.title}</b><p>${a.text}</p></div></div>`).join('');lucide.createIcons()};
+/* simple bar chart: labels[], values[], opts {max, unit} */
+window.MM_renderBars=function(id,labels,values,o){o=o||{};const max=o.max||Math.max(...values),u=o.unit||'';document.getElementById(id).innerHTML=`<div class="bars">${values.map(v=>`<div class="bar"><b style="bottom:calc(${v/max*100}% + 4px)">${v}${u}</b><i style="height:${v/max*100}%"></i></div>`).join('')}</div><div class="bar-labels">${labels.map(l=>`<span>${l}</span>`).join('')}</div>`};
+/* demo data (replace) */
+if(document.getElementById('dowCard')){
+MM_renderDOW({name:'Paneer Butter Masala',score:4.8,count:42});
+MM_renderRank('bestList',[{name:'Paneer Butter Masala',score:4.8,count:42},{name:'Masala Dosa',score:4.6,count:38},{name:'Veg Biryani',score:4.5,count:35},{name:'Chole Bhature',score:4.4,count:29}]);
+MM_renderRank('worstList',[{name:'Egg Curry',score:2.4,count:31},{name:'Poha',score:2.8,count:22},{name:'Upma',score:3.0,count:19},{name:'Kadhi Rice',score:3.1,count:17}]);
+MM_renderAlerts('alertsList',[{level:'high',title:'Egg Curry rated below 2.5',text:'Average 2.4 over the last 3 days. Review the recipe or portion.'},{level:'med',title:'Lunch waste is rising',text:'Rice waste is up 18% compared to last week.'},{level:'info',title:'"Too salty" mentioned 6 times',text:'Mostly on Dinner. Ask the kitchen to check seasoning.'}]);
+const D=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+MM_renderBars('chartTrend',D,[3.8,4.0,3.6,4.2,4.4,4.1,4.5],{max:5});document.getElementById('kpiTrend').textContent='4.2 / 5';
+MM_renderBars('chartWaste',D,[6,5,7,4,6,8,5],{max:10,unit:''});document.getElementById('kpiWaste').textContent='42 kg';
+lucide.createIcons()}
+</script>
+<!-- Chart.js palette for Member 3 -->
+<script>window.MM_CHART={colors:['#F07822','#C64D16','#38271F','#8C817B','#D9D3CF'],grid:'#E8E4E1',text:'#38271F',font:'Inter'};</script>
+<!-- Teammates: add <script src="script.js"></script> here -->
+<script type="module" src="app.js"></script>
+</body></html>
