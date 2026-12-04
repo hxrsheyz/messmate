@@ -6,6 +6,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css">
 <link rel="stylesheet" href="mascot.css">
+<link rel="stylesheet" href="css/interview.css">
 <script src="https://unpkg.com/lucide@latest"></script>
 </head><body>
 
@@ -17,12 +18,14 @@
     <a href="#rate" data-sec="rate"><i data-lucide="star"></i>Rate Meal</a>
     <a href="#waste" data-sec="waste"><i data-lucide="trash-2"></i>Food Waste</a>
     <a href="#analytics" data-sec="analytics"><i data-lucide="bar-chart-3"></i>Analytics</a>
+    <a href="#interview" data-sec="interview"><i data-lucide="mic-2"></i>Interview</a>
   </nav>
   <div class="chip"><i data-lucide="calendar"></i><span id="todayDate"></span></div>
 </header>
 
 <div class="main">
   <div class="pagehead"><div class="eyebrow">Hostel Dining Dashboard</div><h1 id="pageTitle">Overview</h1><p id="pageSub">Your hostel mess at a glance</p></div>
+  <div id="employeeBadge" class="employee-badge" hidden><i data-lucide="award"></i><span>EMPLOYEE OF THE MONTH</span><small>Sammy's interview win is saved on this device.</small></div>
 
   <!-- 1. OVERVIEW -->
   <section class="section active" id="overview">
@@ -33,7 +36,7 @@
         <div class="eyebrow">Today at the mess</div>
         <h2>Was lunch actually <em>good</em> today?</h2>
         <p>Tell the mess team. Takes 10 seconds, and the menu changes based on what you say.</p>
-        <div class="actions"><button class="btn" onclick="go('rate')"><i data-lucide="star"></i>Rate today's meal</button><button class="btn ghost" onclick="go('menu')">View weekly menu</button></div>
+        <div class="actions"><button class="btn" onclick="go('rate')"><i data-lucide="star"></i>Rate today's meal</button><button class="btn ghost" onclick="go('menu')">View weekly menu</button><button class="btn ghost" type="button" data-runaway>Catch Sammy</button></div>
       </div>
       <div class="collage"><i class="shape s1"></i><i class="shape s2"></i><i class="shape s3"></i><div class="ph-back"></div><div class="ph-front"></div><span class="badge"><i data-lucide="sparkles"></i>Today's special</span></div>
     </div>
@@ -82,6 +85,138 @@
       </div>
     </div>
   </section>
+
+  <!-- 6. SAMMY'S TRAYBYTE INTERVIEW -->
+  <section class="section" id="interview" aria-labelledby="interviewTitle">
+    <div class="interview-app" id="interviewApp" data-reaction="neutral">
+      <header class="iv-header">
+        <div class="iv-brand iv-brand-messmate">
+          <span class="iv-brand-mark" aria-hidden="true">MM</span>
+          <span><b>MessMate</b><small>THE CANDIDATE</small></span>
+        </div>
+        <div class="iv-header-center">
+          <p>THE FOOD-TECH FACE-OFF</p>
+          <h2 id="interviewTitle">The Mascot Job Interview</h2>
+        </div>
+        <div class="iv-brand iv-brand-traybyte">
+          <span><b>TrayByte</b><small>THE INTERVIEWER</small></span>
+          <span class="iv-brand-mark" aria-hidden="true">TB</span>
+        </div>
+      </header>
+
+      <div class="iv-roundbar">
+        <span id="ivRound">APPLICATION DESK</span>
+        <span id="ivDifficultyChip">NORMAL MODE</span>
+      </div>
+
+      <div class="iv-meters" aria-label="Interview status">
+        <div class="iv-meter iv-meter-confidence">
+          <div class="iv-meter-heading"><span>Sammy's confidence</span><b><span id="ivConfidenceValue">100</span><small>/100</small></b></div>
+          <div class="iv-meter-track" role="progressbar" aria-label="Sammy's confidence" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="ivConfidenceBar"></span></div>
+        </div>
+        <div class="iv-meter iv-meter-patience">
+          <div class="iv-meter-heading"><span>Crispin's patience</span><b><span id="ivPatienceValue">100</span><small>/100</small></b></div>
+          <div class="iv-meter-track" role="progressbar" aria-label="Crispin's patience" aria-valuemin="0" aria-valuemax="100" aria-valuenow="100"><span id="ivPatienceBar"></span></div>
+        </div>
+      </div>
+
+      <div class="iv-arena" id="ivArena">
+        <div class="iv-character iv-candidate">
+          <div class="iv-character-tag"><span class="iv-live-dot"></span> CANDIDATE <b>01</b></div>
+          <div class="iv-mascot-slot" id="ivSammySlot" aria-label="Sammy the Samosa"></div>
+          <p class="iv-dialogue iv-dialogue-sammy" id="ivSammyLine" aria-live="polite">Ready to discuss the future of hostel dining.</p>
+          <span class="iv-character-caption">SAMMY <small>Food Inspector · MessMate</small></span>
+        </div>
+        <div class="iv-versus" aria-hidden="true"><span>VS</span></div>
+        <div class="iv-character iv-interviewer">
+          <div class="iv-character-tag"><span class="iv-live-dot"></span> INTERVIEWER <b>TB</b></div>
+          <div class="iv-crispin-wrap" id="ivCrispin">
+            <svg class="iv-crispin" viewBox="0 0 220 230" role="img" aria-label="Crispin the Toaster, TrayByte interviewer">
+              <defs>
+                <linearGradient id="iv-toaster-shell" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#324765"/><stop offset=".52" stop-color="#17243A"/><stop offset="1" stop-color="#101A2B"/>
+                </linearGradient>
+                <linearGradient id="iv-toast" x1="0" y1="0" x2="0" y2="1">
+                  <stop offset="0" stop-color="#FFE7A6"/><stop offset="1" stop-color="#D99C48"/>
+                </linearGradient>
+                <linearGradient id="iv-metal" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#F8FFFF"/><stop offset="1" stop-color="#90A8B5"/>
+                </linearGradient>
+                <filter id="iv-toaster-shadow" x="-30%" y="-30%" width="160%" height="170%">
+                  <feDropShadow dx="0" dy="9" stdDeviation="7" flood-color="#07111F" flood-opacity=".28"/>
+                </filter>
+              </defs>
+              <ellipse cx="110" cy="219" rx="72" ry="8" fill="#17243A" opacity=".17"/>
+              <g class="iv-crispin-body" filter="url(#iv-toaster-shadow)">
+                <path d="M56 70V45q0-12 12-12h25v42M127 75V33h25q12 0 12 12v25" fill="url(#iv-toast)" stroke="#B47732" stroke-width="3"/>
+                <path d="M51 72q0-18 18-18h82q18 0 18 18v103q0 24-24 24H75q-24 0-24-24z" fill="url(#iv-toaster-shell)" stroke="#0C1726" stroke-width="4"/>
+                <path d="M72 72h76" stroke="#12C6B0" stroke-width="4" stroke-linecap="round" opacity=".9"/>
+                <path d="M71 83h78" stroke="#fff" stroke-width="1.5" opacity=".16"/>
+                <path d="M52 112q-19 8-24 23M168 112q18 7 24 22" fill="none" stroke="#17243A" stroke-width="12" stroke-linecap="round"/>
+                <path d="M52 112q-19 8-24 23M168 112q18 7 24 22" fill="none" stroke="#12C6B0" stroke-width="5" stroke-linecap="round"/>
+                <circle cx="27" cy="138" r="7" fill="#C5F36A"/><circle cx="194" cy="137" r="7" fill="#C5F36A"/>
+                <path d="M79 105q11-10 23-2M121 103q12-9 23 0" fill="none" stroke="#C5F36A" stroke-width="5" stroke-linecap="round"/>
+                <ellipse cx="94" cy="120" rx="10" ry="12" fill="#fff"/><ellipse cx="135" cy="120" rx="10" ry="12" fill="#fff"/>
+                <ellipse class="iv-crispin-pupil" cx="96" cy="122" rx="5" ry="7" fill="#17243A"/><ellipse class="iv-crispin-pupil" cx="137" cy="122" rx="5" ry="7" fill="#17243A"/>
+                <circle cx="98" cy="119" r="2" fill="#fff"/><circle cx="139" cy="119" r="2" fill="#fff"/>
+                <path class="iv-crispin-mouth" d="M99 145q15 16 31 0" fill="none" stroke="#12C6B0" stroke-width="4" stroke-linecap="round"/>
+                <path d="M110 151l-8 22 9-5 8 5-7-22" fill="#C5F36A" stroke="#90B432" stroke-width="1.5"/>
+                <rect x="144" y="146" width="31" height="39" rx="4" fill="#F8FFFF" stroke="#90A8B5" stroke-width="2"/>
+                <rect x="151" y="142" width="17" height="7" rx="2" fill="url(#iv-metal)"/>
+                <path d="M150 158h18m-18 7h15m-15 7h18" stroke="#12C6B0" stroke-width="2" stroke-linecap="round"/>
+                <path d="M82 193v13m54-13v13" stroke="#17243A" stroke-width="11" stroke-linecap="round"/>
+                <path d="M72 208h21m33 0h22" stroke="#0C1726" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="177" cy="119" r="5" fill="#C5F36A"/>
+              </g>
+            </svg>
+          </div>
+          <p class="iv-dialogue iv-dialogue-crispin" id="ivCrispinLine" aria-live="polite">Welcome to TrayByte. Our toasters have excellent references.</p>
+          <span class="iv-character-caption">CRISPIN <small>Interviewer · TrayByte</small></span>
+        </div>
+      </div>
+
+      <section class="iv-question-card" aria-labelledby="ivQuestion">
+        <div class="iv-question-top"><span>THE QUESTION</span><span id="ivTimer" class="iv-timer">—</span></div>
+        <div class="iv-timer-track" role="progressbar" aria-label="Answer time remaining" aria-valuemin="0" aria-valuemax="10" aria-valuenow="10"><span id="ivTimerBar"></span></div>
+        <h3 id="ivQuestion" aria-live="polite">Choose a difficulty and step into the interview.</h3>
+        <p id="ivReaction" class="iv-reaction" aria-live="polite">Six questions. One samosa. A very serious toaster.</p>
+        <div id="ivAnswers" class="iv-answers" aria-label="Answer choices"></div>
+        <button id="ivCounterButton" class="iv-counter-button" type="button" hidden>COUNTER-QUESTION <span>↗</span></button>
+      </section>
+
+      <section id="ivIntro" class="iv-intro" aria-labelledby="ivIntroTitle">
+        <div class="iv-intro-copy">
+          <span class="iv-kicker">APPLICATION NO. 001</span>
+          <h3 id="ivIntroTitle">Can Sammy handle the heat?</h3>
+          <p>TrayByte's toaster has questions about MessMate. Help Sammy make the case—one answer at a time.</p>
+        </div>
+        <fieldset class="iv-difficulty">
+          <legend>Choose your interview pace</legend>
+          <label><input type="radio" name="ivDifficulty" value="easy"><span><b>EASY</b><small>15 seconds · Friendly panel</small></span></label>
+          <label><input type="radio" name="ivDifficulty" value="normal" checked><span><b>NORMAL</b><small>10 seconds · Standard questions</small></span></label>
+          <label><input type="radio" name="ivDifficulty" value="hard"><span><b>HARD</b><small>7 seconds · Extra crispy</small></span></label>
+        </fieldset>
+        <button id="ivStart" class="iv-start-button" type="button">START INTERVIEW <span aria-hidden="true">→</span></button>
+      </section>
+
+      <section id="ivEndScreen" class="iv-end-screen" aria-live="polite" hidden>
+        <span id="ivEndEyebrow" class="iv-kicker">THE PANEL HAS DECIDED</span>
+        <h3 id="ivEndTitle"></h3>
+        <p id="ivEndCrispin"></p>
+        <p id="ivEndSammy"></p>
+        <button id="ivRematch" class="iv-start-button" type="button">REMATCH <span aria-hidden="true">↻</span></button>
+      </section>
+
+      <footer class="iv-records" aria-label="Interview record">
+        <span class="iv-records-title">YOUR INTERVIEW RECORD</span>
+        <div><b id="ivGamesPlayed">0</b><small>GAMES</small></div>
+        <div><b id="ivWins">0</b><small>WINS</small></div>
+        <div><b id="ivLosses">0</b><small>LOSSES</small></div>
+        <div><b id="ivSuccessful">0</b><small>SUCCESSFUL INTERVIEWS</small></div>
+      </footer>
+      <p id="ivStorageNotice" class="iv-storage-notice" role="status" hidden></p>
+    </div>
+  </section>
 </div>
 
 <footer class="foot-band"><div class="brand"><div class="logo"><i data-lucide="utensils-crossed"></i></div>Mess<span>Mate</span></div><p>Hostel food feedback &amp; waste management</p></footer>
@@ -90,10 +225,10 @@
 const MENU={Monday:["Idli Sambar","Rajma Chawal","Samosa","Paneer Butter Masala"],Tuesday:["Poha","Veg Pulao","Bhel Puri","Chole Roti"],Wednesday:["Masala Dosa","Dal Tadka Rice","Pav Bhaji","Egg Curry / Mix Veg"],Thursday:["Upma","Kadhi Rice","Veg Cutlet","Aloo Gobi Roti"],Friday:["Puri Bhaji","Sambar Rice","Maggi","Veg Biryani"],Saturday:["Paratha Curd","Chole Bhature","Sandwich","Fried Rice Manchurian"],Sunday:["Chowmein","Special Thali","Pakoda","Chicken / Paneer Curry"]};
 const MEALS=[["Breakfast","7:30 – 9:00","coffee"],["Lunch","12:30 – 2:00","soup"],["Snacks","4:30 – 5:30","cookie"],["Dinner","7:30 – 9:00","moon"]];
 const DAYS=Object.keys(MENU),todayName=DAYS[(new Date().getDay()+6)%7];
-const T={overview:["Overview","Your hostel mess at a glance"],menu:["Weekly Menu","Plan your week, one meal at a time"],rate:["Rate Your Meal","Your voice shapes tomorrow's menu"],waste:["Food Waste","Track it. Reduce it."],analytics:["Analytics","What students love — and what they don't"]};
+const T={overview:["Overview","Your hostel mess at a glance"],menu:["Weekly Menu","Plan your week, one meal at a time"],rate:["Rate Your Meal","Your voice shapes tomorrow's menu"],waste:["Food Waste","Track it. Reduce it."],analytics:["Analytics","What students love — and what they don't"],interview:["Sammy's Interview","A friendly face-off with TrayByte"]};
 function go(id){document.querySelectorAll('.section').forEach(s=>s.classList.toggle('active',s.id===id));
  document.querySelectorAll('.nav a').forEach(a=>a.classList.toggle('active',a.dataset.sec===id));
- pageTitle.textContent=T[id][0];pageSub.textContent=T[id][1];window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'','#'+id)}
+ pageTitle.textContent=T[id][0];pageSub.textContent=T[id][1];window.scrollTo({top:0,behavior:'smooth'});history.replaceState(null,'','#'+id);document.dispatchEvent(new CustomEvent('mm:navigate',{detail:id}))}
 document.querySelectorAll('.nav a').forEach(a=>a.onclick=e=>{e.preventDefault();go(a.dataset.sec)});
 function renderMenu(day){document.querySelectorAll('.day').forEach(b=>b.classList.toggle('active',b.dataset.d===day));
  mealGrid.innerHTML=MEALS.map((m,i)=>`<div class="card meal"><div class="ph p${i+1}"></div><div class="head"><h4><i data-lucide="${m[2]}"></i>${m[0]}</h4><span class="pill">★ ${(3.6+((day.length*7+i*3)%12)/10).toFixed(1)}</span></div><small>${m[1]}</small><ul>${MENU[day][i].split(' / ').map(d=>`<li>${d}</li>`).join('')}</ul><div class="foot"><span>${60+(day.length*9+i*17)%40} served</span><span>${2+(i*3+day.length)%6} kg waste</span></div></div>`).join('');lucide.createIcons()}

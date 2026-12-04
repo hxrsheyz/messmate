@@ -90,16 +90,52 @@ const MESSAGES = {
   ]
 };
 
+const MOOD_MESSAGES = {
+  happy: [
+    ...MESSAGES.greeting, ...MESSAGES.click, ...MESSAGES.bottom, ...MESSAGES.typing,
+    ...MESSAGES.hoverImage, ...MESSAGES.copy, ...MESSAGES.dblclick, ...MESSAGES.resize,
+    ...MESSAGES.poke, ...MESSAGES.rating, ...MESSAGES.waste,
+    "Another lovely visit! Sammy approves.",
+    "Good vibes and golden samosas. That's the menu!",
+    "You're here, the snacks are imaginary, and I'm still delighted!"
+  ],
+  bored: [
+    ...MESSAGES.idle,
+    "I've inspected this corner three times. Still a corner.",
+    "Tap something, human. My clipboard is getting lonely.",
+    "If you need me, blink twice. Actually, I can't see you blink.",
+    "This silence is crispier than my samosa. Say something!"
+  ],
+  missedYou: [
+    ...MESSAGES.back,
+    "Well, look who's back! I saved you a virtual samosa.",
+    "There you are! My inspection was missing its best subject.",
+    "Welcome back! I only dramatically missed you a little.",
+    "Back for another helping? Excellent taste."
+  ],
+  annoyed: [
+    ...MESSAGES.runaway, ...MESSAGES.giveUp,
+    "That button is faster than your lunch queue strategy.",
+    "Keep chasing. My clipboard says you need the cardio.",
+    "Almost caught me! The kitchen will hear about this.",
+    "I have filed a formal complaint with the cursor."
+  ]
+};
+
 /* mood (CSS class m-*) used for each message type */
 const MOODS = {
   greeting: 'celebrate', click: 'excited', bottom: 'celebrate', typing: 'wink',
   hoverImage: 'excited', copy: 'wink', dblclick: 'dramatic', resize: 'surprised',
   runaway: 'dramatic', giveUp: 'roll', poke: 'surprised', rating: 'celebrate',
-  waste: 'excited', idle: 'roll', back: 'celebrate'
+  waste: 'excited', idle: 'roll', back: 'celebrate',
+  happy: 'excited', bored: 'roll', missedYou: 'celebrate', annoyed: 'dramatic'
 };
 
+const MOOD_LABELS = { happy: 'HAPPY', bored: 'BORED', missedYou: 'MISSED YOU', annoyed: 'ANNOYED' };
+const MOOD_PRIORITY = { happy: 0, bored: 1, missedYou: 2, annoyed: 3 };
 const MIN_GAP = 2000;      // never speak more often than this
 const VISIBLE_FOR = 3000;  // bubble stays this long before fading
+const BORED_AFTER = 15000;
 
 /* ---------- SVG character (original artwork) ---------- */
 const SAMMY_SVG = `
@@ -163,6 +199,8 @@ const SAMMY_SVG = `
         <path d="M76 138q-6-1-8-6" fill="none" stroke="#7A3A18" stroke-width="3" stroke-linecap="round"/>
       </g>
       <g class="m-o"><ellipse cx="100" cy="151" rx="8" ry="10" fill="#4B1D12"/><ellipse cx="100" cy="157" rx="5" ry="3.5" fill="#F2766B"/></g>
+      <path class="m-bored-mouth" d="M84 151Q100 146 116 151" fill="none" stroke="#4B1D12" stroke-width="4" stroke-linecap="round"/>
+      <path class="m-annoyed-mouth" d="M84 148Q99 155 116 146" fill="none" stroke="#4B1D12" stroke-width="4" stroke-linecap="round"/>
 
       <!-- left arm (free to wave) -->
       <g class="arm-l">
@@ -219,20 +257,25 @@ export function initMascot() {
       <button type="button" class="s-char" aria-label="Sammy the Samosa. Click to poke him.">${SAMMY_SVG}</button>
       <button type="button" class="s-hide" aria-label="Send Sammy away">×</button>
     </div>
+    <span class="s-mood" role="status" aria-live="polite">HAPPY</span>
     <button type="button" class="s-tab" aria-label="Bring Sammy back">Call Sammy back</button>`;
   document.body.appendChild(root);
 
   const bubble = $('.s-bubble', root), textEl = $('.s-text', root);
   const pop = $('.s-pop', root), charBtn = $('.s-char', root);
+  const moodLabel = $('.s-mood', root);
   const hideBtn = $('.s-hide', root), tabBtn = $('.s-tab', root);
   const pupils = root.querySelectorAll('.pupil');
+  let currentMood = 'happy', baseMood = 'happy', activeMood = null, moodStateTimer = 0;
+  let interviewConfidence = null, interviewWasAway = false;
+  root.dataset.mood = currentMood;
 
   /* --- speech engine: rotation bags, 2s gap, single bubble, 3s fade --- */
   const bags = {};
   let lastText = '', lastShown = -Infinity, hideTimer = 0, queued = null, queueTimer = 0, moodTimer = 0, away = false;
 
   function nextLine(type) {
-    const pool = MESSAGES[type];
+    const pool = MOOD_MESSAGES[type] || MESSAGES[type];
     if (!pool || !pool.length) return '';
     if (pool.length === 1) return pool[0];
     let bag = bags[type];
@@ -263,8 +306,52 @@ export function initMascot() {
     moodTimer = setTimeout(() => root.classList.remove('m-' + name), ms);
   }
 
+  function syncMood() {
+    currentMood = activeMood || baseMood;
+    root.dataset.mood = currentMood;
+    if (interviewConfidence === null) {
+      delete root.dataset.interviewMood;
+      moodLabel.textContent = MOOD_LABELS[currentMood];
+    } else {
+      const interviewMood = interviewConfidence >= 70 ? 'confident' : interviewConfidence >= 31 ? 'nervous' : 'panicking';
+      root.dataset.interviewMood = interviewMood;
+      moodLabel.textContent = interviewMood.toUpperCase();
+    }
+  }
+
+  function setInterviewConfidence(value) {
+    if (value === null) {
+      if (interviewConfidence !== null) {
+        interviewConfidence = null;
+        syncMood();
+        if (interviewWasAway) { away = true; root.classList.add('away'); }
+        interviewWasAway = false;
+      }
+      return;
+    }
+    if (interviewConfidence === null) interviewWasAway = away;
+    interviewConfidence = clamp(value, 0, 100);
+    away = false;
+    root.classList.remove('away');
+    markActive();
+    syncMood();
+  }
+
+  function activateMood(name, duration) {
+    if (activeMood && MOOD_PRIORITY[activeMood] > MOOD_PRIORITY[name]) return false;
+    clearTimeout(moodStateTimer);
+    activeMood = name;
+    syncMood();
+    moodStateTimer = setTimeout(() => {
+      activeMood = null;
+      moodStateTimer = 0;
+      syncMood();
+    }, duration);
+    return true;
+  }
+
   function display(type) {
-    const line = nextLine(type);
+    const line = nextLine(currentMood);
     if (!line) return;
     lastText = line; lastShown = performance.now();
     renderText(line);
@@ -296,6 +383,27 @@ export function initMascot() {
     if (say(type)) coolUntil[type] = now + ms;
   };
 
+  let idleTimer = 0;
+  function markActive() {
+    if (document.hidden) return;
+    clearTimeout(idleTimer);
+    baseMood = 'happy';
+    syncMood();
+    idleTimer = setTimeout(() => {
+      baseMood = 'bored';
+      syncMood();
+      say('bored', { priority: true });
+    }, BORED_AFTER);
+  }
+  markActive();
+
+  (function scheduleBoredNudge() {
+    setTimeout(() => {
+      if (baseMood === 'bored' && currentMood === 'bored') say('bored');
+      scheduleBoredNudge();
+    }, 18000 + Math.random() * 8000);
+  })();
+
   /* --- entrance --- */
   requestAnimationFrame(() => {
     root.classList.add('in', 'enter');
@@ -315,6 +423,7 @@ export function initMascot() {
     e.stopPropagation();
     away = false; root.classList.remove('away'); root.classList.add('enter');
     setTimeout(endEnter, 1100); charBtn.focus({ preventScroll: true });
+    markActive();
     say('back', { priority: true });
   });
 
@@ -373,6 +482,19 @@ export function initMascot() {
   // E. copying text
   document.addEventListener('copy', () => sayCooled('copy', 4000), { passive: true });
 
+  ['mousemove', 'keydown', 'scroll', 'click', 'touchstart', 'input'].forEach(type =>
+    window.addEventListener(type, markActive, { passive: true, capture: true }));
+
+  let wasHidden = document.hidden;
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) { wasHidden = true; return; }
+    if (!wasHidden) return;
+    wasHidden = false;
+    markActive();
+    activateMood('missedYou', 4000);
+    say('missedYou', { priority: true });
+  });
+
   // G. resizing (debounced; only when the width really changes, ignoring mobile URL-bar jitter)
   let resizeTimer = 0, lastW = window.innerWidth;
   window.addEventListener('resize', () => {
@@ -408,28 +530,21 @@ export function initMascot() {
 
   (function scheduleWink() {
     setTimeout(() => {
-      if (!away && !document.hidden && !/\bm-/.test(root.className)) setMood('wink', 650);
+      if (!away && !document.hidden && currentMood === 'happy' && !/\bm-/.test(root.className)) setMood('wink', 650);
       scheduleWink();
     }, 9000 + Math.random() * 8000);
   })();
 
-  let lastActive = performance.now(), idleSaid = false;
-  ['pointerdown', 'keydown', 'scroll', 'input'].forEach(t =>
-    window.addEventListener(t, () => { lastActive = performance.now(); idleSaid = false; }, { passive: true, capture: true }));
-  setInterval(() => {
-    if (!idleSaid && performance.now() - lastActive > 60000) { idleSaid = true; say('idle'); }
-  }, 5000);
-
   /* ===== THE RUNAWAY BUTTON ===== */
-  initRunaway(document.querySelector('[data-runaway]'), root, charBtn, say);
+  initRunaway(document.querySelector('[data-runaway]'), root, charBtn, say, activateMood);
 
-  const api = { say, setMood, root };
+  const api = { say, setMood, setInterviewConfidence, root, get mood() { return currentMood; } };
   window.__sammy = api;
   return api;
 }
 
 /* ---------- runaway button: escapes 3 times, caves on the 4th ---------- */
-function initRunaway(btn, sammyRoot, charBtn, say) {
+function initRunaway(btn, sammyRoot, charBtn, say, activateMood) {
   if (!btn) return;
   const MAX_ESCAPES = 3, PROXIMITY = 70, COOLDOWN = 700;
   const fine = window.matchMedia('(hover:hover) and (pointer:fine)');
@@ -507,9 +622,10 @@ function initRunaway(btn, sammyRoot, charBtn, say) {
 
   function attempt(e) {
     busyUntil = performance.now() + COOLDOWN;
+    activateMood('annoyed', 4000);
     if (escapes < MAX_ESCAPES) {
       const p = choosePosition(e.clientX, e.clientY);
-      if (!p) { escapes = MAX_ESCAPES; return; }                     // nowhere safe to run: give up next time
+      if (!p) { escapes = MAX_ESCAPES; say('runaway', { priority: true }); return; } // nowhere safe to run: give up next time
       escapes++;
       moveTo(p.x, p.y, (Math.random() * 10 - 5).toFixed(1));
       say('runaway', { priority: true });
@@ -540,6 +656,11 @@ function initRunaway(btn, sammyRoot, charBtn, say) {
     resizeT = setTimeout(() => { if (!done && (offX || offY)) goHome(); }, 150);
   }
 
+  btn.addEventListener('click', e => {
+    if (enabled() && e.detail > 0) return;
+    activateMood('annoyed', 4000);
+    say('giveUp', { priority: true });
+  });
   document.addEventListener('pointermove', onMove, { passive: true });
   window.addEventListener('resize', onResize, { passive: true });
 }

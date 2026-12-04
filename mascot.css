@@ -1,5 +1,7 @@
 /* ===== Sammy the Samosa — MessMate's food inspector ===== */
 .sammy{position:fixed;right:calc(18px + env(safe-area-inset-right,0px));bottom:calc(18px + env(safe-area-inset-bottom,0px));width:136px;z-index:60;pointer-events:none}
+.sammy.in-interview{position:relative;inset:auto;width:clamp(112px,14vw,150px);z-index:2;margin:0 auto;pointer-events:none}
+.sammy.in-interview .s-bubble,.sammy.in-interview .s-hide,.sammy.in-interview .s-tab{display:none!important}
 .s-pop{position:relative;opacity:0;transform-origin:50% 100%}
 .sammy.in .s-pop{opacity:1}
 .sammy.enter .s-pop{animation:sPop .95s cubic-bezier(.34,1.4,.64,1) both}
@@ -15,10 +17,12 @@
 .s-bubble:after{content:"";position:absolute;right:-8px;bottom:12px;border:8px solid transparent;border-right:0;border-left-color:#38271F}
 .s-bubble b{color:#F07822;font-weight:800}
 .s-name{display:block;font-size:.58rem;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:#C64D16;background:#F07822;color:#fff;width:max-content;padding:1px 6px;border-radius:3px;margin-bottom:5px}
+/* current mood */
+.s-mood{position:absolute;top:-25px;right:0;z-index:1;pointer-events:none;background:#38271F;color:#fff;border:1px solid #F07822;border-radius:999px;padding:4px 9px;font:800 .58rem/1.2 Inter,sans-serif;letter-spacing:.12em;white-space:nowrap;box-shadow:0 4px 12px rgba(56,39,31,.2)}
 /* away tab */
 .s-tab{display:none;pointer-events:auto;position:absolute;right:0;bottom:0;background:#38271F;color:#fff;border:2px solid #F07822;border-radius:8px;padding:8px 14px;font:700 .8rem 'Inter',sans-serif;cursor:pointer;box-shadow:0 8px 18px rgba(56,39,31,.3)}
 .s-tab:before{content:"";display:inline-block;width:8px;height:8px;border-radius:50%;background:#F07822;margin-right:8px}
-.sammy.away .s-pop,.sammy.away .s-bubble{display:none}.sammy.away .s-tab{display:block}
+.sammy.away .s-pop,.sammy.away .s-bubble,.sammy.away .s-mood{display:none}.sammy.away .s-tab{display:block}
 /* character animation parts */
 .s-all{animation:sBob 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:50% 100%}
 .s-shadow{animation:sShadow 3.2s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -45,8 +49,38 @@
 .sammy.m-dramatic .arm-l{animation:none;transform:rotate(70deg)}
 .sammy.m-roll .pupil{animation:sRoll 1.1s ease}
 .sammy.m-roll .s-body{animation:sSigh 1.1s ease;transform-origin:100px 186px}
+.m-bored-mouth,.m-annoyed-mouth{display:none}
+.sammy[data-mood="bored"] .s-all{animation:sBored 5s ease-in-out infinite}
+.sammy[data-mood="bored"] .s-body{filter:saturate(.78);transform:rotate(-1deg);transform-origin:100px 186px}
+.sammy[data-mood="bored"] .eye{transform:scaleY(.62)}
+.sammy[data-mood="bored"] .brow.l{transform:rotate(10deg);transform-origin:80px 86px}
+.sammy[data-mood="bored"] .brow.r{transform:rotate(-10deg);transform-origin:120px 80px}
+.sammy[data-mood="bored"] .m-smile,.sammy[data-mood="bored"] .m-o{display:none}
+.sammy[data-mood="bored"] .m-bored-mouth{display:block}
+.sammy[data-mood="missedYou"] .s-pop{animation:sMissed .85s cubic-bezier(.2,1.3,.5,1)}
+.sammy[data-mood="missedYou"] .eye{transform:scale(1.08)}
+.sammy[data-mood="missedYou"] .m-smile{display:none}
+.sammy[data-mood="missedYou"] .m-o{display:block}
+.sammy[data-mood="annoyed"] .s-pop{animation:sAnnoyed .55s ease-in-out}
+.sammy[data-mood="annoyed"] .eye{transform:scaleY(.68)}
+.sammy[data-mood="annoyed"] .brow.l{transform:rotate(13deg);transform-origin:80px 86px}
+.sammy[data-mood="annoyed"] .brow.r{transform:rotate(-13deg);transform-origin:120px 80px}
+.sammy[data-mood="annoyed"] .m-smile,.sammy[data-mood="annoyed"] .m-o{display:none}
+.sammy[data-mood="annoyed"] .m-annoyed-mouth{display:block}
+.sammy[data-interview-mood="confident"] .s-all{animation:sBob 2.3s ease-in-out infinite}
+.sammy[data-interview-mood="nervous"] .s-all{animation:sNervous 1.1s ease-in-out infinite}
+.sammy[data-interview-mood="nervous"] .brow{transform:translateY(-3px)}
+.sammy[data-interview-mood="panicking"] .s-all{animation:sPanicking .55s ease-in-out infinite}
+.sammy[data-interview-mood="panicking"] .eye{transform:scale(1.14)}
+.sammy[data-interview-mood="panicking"] .m-smile{display:none}
+.sammy[data-interview-mood="panicking"] .m-o{display:block}
 @keyframes sPop{0%{transform:translateY(170%) scale(.2) rotate(-14deg);opacity:0}50%{transform:translateY(-16%) scale(1.14) rotate(5deg);opacity:1}72%{transform:translateY(5%) scale(.95) rotate(-2deg)}88%{transform:translateY(-3%) scale(1.02)}100%{transform:none;opacity:1}}
 @keyframes sBob{0%,100%{transform:translateY(0) scale(1,1)}50%{transform:translateY(-5px) scale(1.01,.99)}}
+@keyframes sBored{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(2px) rotate(-1deg)}}
+@keyframes sMissed{0%{transform:translateY(24px) rotate(-12deg) scale(.8)}60%{transform:translateY(-10px) rotate(5deg) scale(1.08)}100%{transform:none}}
+@keyframes sAnnoyed{0%,100%{transform:translateX(0) rotate(0)}20%{transform:translateX(-7px) rotate(-5deg)}45%{transform:translateX(6px) rotate(4deg)}70%{transform:translateX(-3px) rotate(-2deg)}}
+@keyframes sNervous{0%,100%{transform:translate(0,0)}30%{transform:translate(-1px,1px)}70%{transform:translate(1px,0)}}
+@keyframes sPanicking{0%,100%{transform:translateY(0) rotate(-1deg) scale(1)}50%{transform:translateY(-5px) rotate(1deg) scale(1.025)}}
 @keyframes sShadow{0%,100%{transform:scale(1);opacity:.22}50%{transform:scale(.9);opacity:.16}}
 @keyframes sWaveL{0%,100%{transform:rotate(0)}50%{transform:rotate(-7deg)}}
 @keyframes sWaveR{0%,100%{transform:rotate(0)}50%{transform:rotate(5deg)}}
@@ -69,6 +103,7 @@
 @media(max-width:760px){
  .sammy{width:100px;bottom:calc(78px + env(safe-area-inset-bottom,0px));right:calc(10px + env(safe-area-inset-right,0px))}
  .s-bubble{font-size:.82rem;max-width:min(210px,64vw)}
+ .s-mood{font-size:.54rem;padding:4px 7px}
  .foot-band{padding-right:112px}
 }
 @media(prefers-reduced-motion:reduce){
